@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:pm_flutter_1/components/PlayerControls.dart';
+import 'package:pm_flutter_1/components/PlayerTop.dart';
 
 void main() {
   runApp(const MainApp());
@@ -9,8 +11,11 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
-    );
+    return MaterialApp(home: Scaffold(body: Center(
+      child: Container(padding: EdgeInsets.all(20) , child: Column(children: [
+        PlayerTop(),
+        PlayerControls(),
+      ],),),
+    ),),);
   }
 }
