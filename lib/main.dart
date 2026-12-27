@@ -12,7 +12,7 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(home: Scaffold(body: Center(
-      child: Container(padding: EdgeInsets.all(20) , child: Column(children: [
+      child: Container( color: Color.fromARGB(255, 51, 51, 51),padding: EdgeInsets.all(20), child: Column(children: [
         PlayerTop(),
         PlayerControls(),
       ],),),
