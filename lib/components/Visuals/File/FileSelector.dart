@@ -1,29 +1,29 @@
-
-import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/material.dart';
 
-class Mp3PickerButton extends StatefulWidget {
-  const Mp3PickerButton({super.key});
+class Mp3PickerButton extends StatelessWidget {
+  const Mp3PickerButton({
+    super.key,
+    required this.selectedFile,
+    required this.onSelected,
+    required this.isLoading,
+    required this.onError,
+  });
 
-  @override
-  State<Mp3PickerButton> createState() => _Mp3PickerButtonState();
-}
+  final PlatformFile? selectedFile;
+  final ValueChanged<PlatformFile> onSelected;
+  final bool isLoading;
+  final ValueChanged<String> onError;
 
-class _Mp3PickerButtonState extends State<Mp3PickerButton> {
-  String? selectedFileName;
-  String? selectedFilePath;
-
-  Future<void> pickMp3File() async {
-    List<PlatformFile>? result = await FilePicker.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: ['mp3'],
-    );
-
-    if (result != null) {
-      setState(() {
-        selectedFileName = result.single.name;
-        selectedFilePath = result.single.path;
-      });
+  Future<void> _pickFile() async {
+    try {
+      final file = await FilePicker.pickFile(
+        type: FileType.custom,
+        allowedExtensions: ['mp3'],
+      );
+      if (file != null) onSelected(file);
+    } catch (error) {
+      onError('Could not select audio: $error');
     }
   }
 
@@ -33,14 +33,13 @@ class _Mp3PickerButtonState extends State<Mp3PickerButton> {
       mainAxisSize: MainAxisSize.min,
       children: [
         ElevatedButton.icon(
-          onPressed: pickMp3File,
+          onPressed: isLoading ? null : _pickFile,
           icon: const Icon(Icons.audio_file),
-          label: const Text('Select MP3 file'),
+          label: Text(isLoading ? 'Loading audio…' : 'Select MP3 file'),
         ),
-
-        if (selectedFileName != null) ...[
+        if (selectedFile != null) ...[
           const SizedBox(height: 10),
-          Text('Selected: $selectedFileName'),
+          Text('Selected: ${selectedFile!.name}'),
         ],
       ],
     );

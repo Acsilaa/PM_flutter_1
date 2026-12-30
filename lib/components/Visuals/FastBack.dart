@@ -1,11 +1,13 @@
-import 'package:flutter_svg/svg.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter/material.dart';
 
 class FastBack extends StatelessWidget {
-  const FastBack({super.key});
+  const FastBack({super.key, required this.onTap});
+
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return SvgPicture.asset('images/end.svg');
+    return GestureDetector(onTap: onTap, child: SvgPicture.asset('images/end.svg'));
   }
 }
